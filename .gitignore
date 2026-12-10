@@ -1,0 +1,21 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local releases / signing keys / temporary APKs
+*.apk
+*.aab
+*.jks
+*.keystore
+*.hprof
+.superpowers/

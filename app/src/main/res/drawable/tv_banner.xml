@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clean 320x180dp Android TV banner: deep emerald sanctuary with warm gold open Mushaf + jade accent -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Deep emerald sanctuary background -->
+    <path
+        android:fillColor="#0D2420"
+        android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
+
+    <!-- Subtle inner gold architectural frame -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38E2C58B"
+        android:strokeWidth="2"
+        android:pathData="M18,14 L302,14 Q306,14 306,18 L306,162 Q306,166 302,166 L18,166 Q14,166 14,162 L14,18 Q14,14 18,14 Z" />
+
+    <!-- Jade left accent bar -->
+    <path
+        android:fillColor="#59DFB9"
+        android:pathData="M24,36 L29,36 Q31,36 31,38 L31,142 Q31,144 29,144 L24,144 Q22,144 22,142 L22,38 Q22,36 24,36 Z" />
+
+    <!-- Open Mushaf book icon (warm gold) -->
+    <!-- Left page -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2C58B"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M160,64 C146,56 122,55 104,61 L104,122 C122,116 146,117 160,126 Z" />
+    <!-- Right page -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2C58B"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M160,64 C174,56 198,55 216,61 L216,122 C198,116 174,117 160,126 Z" />
+    <!-- Subtle script lines on left page -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#59DFB9"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M116,78 L148,78 M116,92 L148,92 M116,106 L142,106" />
+    <!-- Subtle script lines on right page -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#59DFB9"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M172,78 L204,78 M172,92 L204,92 M178,106 L204,106" />
+
+    <!-- Crescent / geometric star accent above book -->
+    <path
+        android:fillColor="#E2C58B"
+        android:pathData="M160,30 L163.5,38.5 L172,42 L163.5,45.5 L160,54 L156.5,45.5 L148,42 L156.5,38.5 Z" />
+
+    <!-- Rehal (stand) base -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#80E2C58B"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M126,136 L194,136 M142,146 L178,146" />
+</vector>
