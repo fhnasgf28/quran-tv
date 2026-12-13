@@ -128,7 +128,7 @@ public final class MainActivity extends Activity {
         brandCol.addView(appTitle);
 
         TextView appSub = new TextView(this);
-        appSub.setText("Mushaf Standar Indonesia · Layar 43\"");
+        appSub.setText("Mushaf Standar Indonesia · Doa & Wirid · Layar 43\"");
         appSub.setTextColor(p.muted);
         appSub.setTypeface(ThemePalette.inter(this));
         appSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
@@ -180,8 +180,17 @@ public final class MainActivity extends Activity {
         tvLastReadSub = lastParts.sub;
         leftCol.addView(cardLast);
 
-        // 3. PENCARIAN
-        View cardSearch = buildMainMenuCard(p, "Cari", false, "PENCARIAN",
+        // 3. DOA & WIRID (321+ Doa Harian, Shalat Sunnah, Wirid & Tahlil + Cari Suara)
+        int doaCount = DoaRepo.count(this);
+        String doaSub = (doaCount > 0 ? doaCount : 300)
+                + " Doa Harian, Shalat Sunnah, Wirid & Tahlil · Cari Suara";
+        View cardDoa = buildMainMenuCard(p, "دعاء", true, "DOA & WIRID",
+                doaSub, "Buka →", false,
+                v -> startActivity(new Intent(this, DoaListActivity.class)));
+        leftCol.addView(cardDoa);
+
+        // 4. PENCARIAN QUR'AN
+        View cardSearch = buildMainMenuCard(p, "Cari", false, "PENCARIAN QUR'AN",
                 "Cari nama surah, nomor ayat, atau pilih Juz 1–30", null, false,
                 v -> startActivity(new Intent(this, SearchActivity.class)));
         leftCol.addView(cardSearch);
@@ -380,16 +389,16 @@ public final class MainActivity extends Activity {
         card.setFocusableInTouchMode(true);
         card.setClickable(true);
         card.setBackground(ThemePalette.focusableCard(this, p.surface, p.border, p.surfaceFocus, p.accent, 11));
-        card.setPadding(ThemePalette.dp(this, 10), ThemePalette.dp(this, 8),
-                ThemePalette.dp(this, 16), ThemePalette.dp(this, 8));
+        card.setPadding(ThemePalette.dp(this, 10), ThemePalette.dp(this, 6),
+                ThemePalette.dp(this, 16), ThemePalette.dp(this, 6));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        lp.bottomMargin = ThemePalette.dp(this, 8);
+        lp.bottomMargin = ThemePalette.dp(this, 7);
         card.setLayoutParams(lp);
 
         // Left focus accent indicator bar (visible on focus!)
         View accentBar = new View(this);
         accentBar.setBackground(ThemePalette.box(p.accent, Color.TRANSPARENT, 0, ThemePalette.dp(this, 2)));
-        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(ThemePalette.dp(this, 4), ThemePalette.dp(this, 48));
+        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(ThemePalette.dp(this, 4), ThemePalette.dp(this, 40));
         barLp.rightMargin = ThemePalette.dp(this, 10);
         accentBar.setLayoutParams(barLp);
         accentBar.setVisibility(View.INVISIBLE);

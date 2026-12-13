@@ -7,7 +7,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Safe synchronous flash persistence for Last Read, Bookmarks, Display & Auto-Scroll settings.
@@ -28,6 +31,7 @@ public final class Prefs {
     private static final String K_SHOW_LATIN = "show_latin";
     private static final String K_SHOW_TRANS = "show_translation";
     private static final String K_CITY_INDEX = "city_index";
+    private static final String K_DOA_FAVORITES = "doa_favorites_json";
 
     public static final int SIZE_MEDIUM = 64; // 32 sp on xhdpi TV
     public static final int SIZE_LARGE = 76;  // 38 sp on xhdpi TV (default)
@@ -347,7 +351,7 @@ public final class Prefs {
     }
 
     public boolean isShowLatin() {
-        return sp.getBoolean(K_SHOW_LATIN, true);
+        return sp.getBoolean(K_SHOW_LATIN, false);
     }
 
     public void setShowLatin(boolean show) {
@@ -371,5 +375,53 @@ public final class Prefs {
     public void setCityIndex(int idx) {
         if (idx < 0 || idx >= IndonesianCities.ALL.length) idx = 0;
         sp.edit().putInt(K_CITY_INDEX, idx).commit();
+    }
+
+    public Set<String> getDoaFavorites() {
+        Set<String> set = new LinkedHashSet<>();
+        if (!sp.contains(K_DOA_FAVORITES)) {
+            // Seed 3 helpful family favorites on first launch (user can star/unstar freely)
+            set.addAll(Arrays.asList("sunnah_tahajjud", "sunnah_dhuha", "keluarga_orang_tua"));
+            saveDoaFavorites(set);
+            return set;
+        }
+        String raw = sp.getString(K_DOA_FAVORITES, "[]");
+        try {
+            JSONArray arr = new JSONArray(raw);
+            for (int i = 0; i < arr.length(); i++) {
+                String id = arr.optString(i, "").trim();
+                if (!id.isEmpty()) set.add(id);
+            }
+        } catch (Exception ignored) {
+        }
+        return set;
+    }
+
+    public boolean isDoaFavorite(String doaId) {
+        return doaId != null && !doaId.isEmpty() && getDoaFavorites().contains(doaId);
+    }
+
+    /** Returns true if added to favorites, false if removed. */
+    public boolean toggleDoaFavorite(String doaId) {
+        if (doaId == null || doaId.isEmpty()) return false;
+        Set<String> set = getDoaFavorites();
+        boolean added;
+        if (set.contains(doaId)) {
+            set.remove(doaId);
+            added = false;
+        } else {
+            set.add(doaId);
+            added = true;
+        }
+        saveDoaFavorites(set);
+        return added;
+    }
+
+    private void saveDoaFavorites(Set<String> set) {
+        JSONArray arr = new JSONArray();
+        for (String id : set) {
+            arr.put(id);
+        }
+        sp.edit().putString(K_DOA_FAVORITES, arr.toString()).commit();
     }
 }

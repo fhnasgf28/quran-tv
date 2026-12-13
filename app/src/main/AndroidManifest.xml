@@ -44,5 +44,15 @@
             android:name=".PrayerActivity"
             android:exported="false"
             android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".DoaListActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".DoaReaderActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>
