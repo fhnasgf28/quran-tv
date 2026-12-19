@@ -1,0 +1,3 @@
+-keep class com.keluarga.timertv.StatusProvider { *; }
+-keep class com.keluarga.timertv.TimerMonitorService { *; }
+-keep class com.keluarga.timertv.BootReceiver { *; }

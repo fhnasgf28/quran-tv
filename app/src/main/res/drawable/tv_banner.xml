@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Warm matte obsidian card -->
+    <path
+        android:fillColor="#181816"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Subtle inner border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2A2926"
+        android:strokeWidth="2"
+        android:pathData="M6,6h308v168h-308z" />
+    <!-- Braun Amber left vertical accent bar -->
+    <path
+        android:fillColor="#E08A3C"
+        android:pathData="M24,38h5v104h-5z" />
+    <!-- Minimal Dieter Rams precision dial -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#ECEAE4"
+        android:strokeWidth="4"
+        android:pathData="M160,48 A42,42 0 1,0 160,132 A42,42 0 1,0 160,48 Z" />
+    <!-- Top 12-hour tick -->
+    <path
+        android:fillColor="#E08A3C"
+        android:pathData="M158,56h4v10h-4z" />
+    <!-- Hands pointing cleanly -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#ECEAE4"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M160,90 L160,68" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E08A3C"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M160,90 L180,90" />
+    <!-- Center pin -->
+    <path
+        android:fillColor="#E08A3C"
+        android:pathData="M156,90 A4,4 0 1,0 164,90 A4,4 0 1,0 156,90 Z" />
+    <!-- Bottom calm meter accent -->
+    <path
+        android:fillColor="#2A2926"
+        android:pathData="M116,148h88v4h-88z" />
+    <path
+        android:fillColor="#E08A3C"
+        android:pathData="M116,148h48v4h-48z" />
+</vector>
