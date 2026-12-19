@@ -1,0 +1,3 @@
+-keep class com.keluarga.geminitv.MainActivity { *; }
+-keep class com.keluarga.geminitv.OverlayVoiceActivity { *; }
+-keep class com.keluarga.geminitv.SettingsActivity { *; }
